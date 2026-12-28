@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <script>
+      (() => {
+        let savedTheme = null
+
+        try {
+          savedTheme = localStorage.getItem('theme')
+        } catch {
+          // Storage may be unavailable.
+        }
+
+        const prefersDark = window.matchMedia(
+          '(prefers-color-scheme: dark)'
+        ).matches
+
+        const isDark =
+          savedTheme === 'dark' ||
+          (savedTheme !== 'light' && prefersDark)
+
+        document.documentElement.classList.toggle('dark', isDark)
+      })()
+    </script>
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <meta
+      name="description"
+      content="Validate and decode multiple Indian CIN and LLPIN identifiers with detailed format validation results."
+    />
+
+    <meta name="theme-color" content="#0F766E" />
+
+    <title>CIN & LLPIN Checker</title>
+  </head>
+
+  <body>
+    <div id="root"></div>
+
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

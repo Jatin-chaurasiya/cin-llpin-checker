@@ -1,0 +1,151 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0f766e;
+  --color-primary-dark: #115e59;
+  --color-heading: #102a43;
+  --color-background: #f5f8fc;
+  --color-muted: #475569;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    min-width: 320px;
+    background-color: var(--color-background);
+    color: var(--color-heading);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid #0f766e;
+    outline-offset: 3px;
+  }
+
+  section {
+    scroll-margin-top: 24px;
+  }
+}
+
+@layer components {
+  .page-container {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+  @apply rounded-2xl border shadow-sm dark:shadow-none;
+
+  background-color: var(--surface);
+  border-color: var(--surface-border);
+}
+
+  .section-title {
+    @apply text-xl font-semibold tracking-tight text-heading;
+  }
+
+  .section-description {
+    @apply mt-1 text-sm leading-6 text-muted;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2
+      rounded-lg px-5 py-2.5 text-sm font-semibold
+      transition-colors disabled:opacity-50;
+  }
+
+  .btn-primary {
+  @apply text-white;
+
+  background-color: var(--button-primary);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--button-hover);
+}
+  .btn-secondary {
+  @apply border border-slate-300 bg-white text-slate-700
+    hover:bg-slate-50
+    dark:border-slate-600 dark:bg-slate-800
+    dark:text-slate-200 dark:hover:bg-slate-700;
+}
+}
+@custom-variant dark (&:where(.dark, .dark *));
+:root {
+  color-scheme: light;
+
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --surface-border: #e2e8f0;
+  --button-primary: #0f766e;
+  --button-hover: #115e59;
+}
+
+:root.dark {
+  color-scheme: dark;
+
+  --color-background: #0f172a;
+  --color-heading: #f1f5f9;
+  --color-muted: #cbd5e1;
+  --color-primary: #5eead4;
+  --color-primary-dark: #99f6e4;
+
+  --surface: #1e293b;
+  --surface-muted: #0f172a;
+  --surface-border: #334155;
+  --button-primary: #0f766e;
+  --button-hover: #115e59;
+}
+@layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    body,
+    header,
+    footer,
+    section,
+    article,
+    nav,
+    button,
+    textarea,
+    table,
+    thead,
+    tbody,
+    tr,
+    th,
+    td,
+    .card,
+    .theme-surface {
+      transition-property:
+        background-color,
+        border-color,
+        color,
+        box-shadow;
+
+      transition-duration: 180ms;
+      transition-timing-function: ease-in-out;
+    }
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline-color: var(--color-primary);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}
